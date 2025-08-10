@@ -1,10 +1,10 @@
-<h1>诚一供应链管理系统（SCM）</h1>
+<h1>Vue3开发模板</h1>
 
 [![license](https://img.shields.io/github/license/pure-admin/vue-pure-admin.svg)](LICENSE)
 
 ## 介绍
 
-诚一供应链管理系统，于2025年5月21日创建开始。
+vue3-template
 
 ## `Node` 要求18.x以上版本
 
@@ -83,7 +83,7 @@ Support modern browsers, not IE
 
 ## 所属人
 
-诚一集团
+罗杰祥
 
 ## 许可证
 

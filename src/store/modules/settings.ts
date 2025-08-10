@@ -5,7 +5,7 @@ export const useSettingStore = defineStore("pure-setting", {
   state: (): setType => ({
     title: getConfig().Title,
     fixedHeader: getConfig().FixedHeader,
-    hiddenSideBar: getConfig().HiddenSideBar,
+    hiddenSideBar: true,
     rootSize: 16
   }),
   getters: {

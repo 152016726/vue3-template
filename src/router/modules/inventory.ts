@@ -249,7 +249,8 @@ export default [
       {
         path: "/inventory/boundSearchPage",
         name: "boundSearchPage",
-        component: () => import("@/views/inventory/boundSearch/boundSearchPage/index.vue"),
+        component: () =>
+          import("@/views/inventory/boundSearch/boundSearchPage/index.vue"),
         meta: {
           title: "物料明细",
           keepAlive: true,
@@ -261,12 +262,10 @@ export default [
         path: "/inventory/inventoryAbnormal",
         name: "inventoryAbnormal",
         component: () =>
-          import(
-            "@/views/inventory/inventoryAbnormal/index.vue"
-          ),
+          import("@/views/inventory/inventoryAbnormal/index.vue"),
         meta: {
           title: "库存异动查询",
-          keepAlive: true,
+          keepAlive: true
         }
       },
       {
@@ -286,16 +285,20 @@ export default [
       {
         path: "/inventory/warehouseInventoryAdjust",
         name: "warehouseInventoryAdjust",
-        component: () => import("@/views/inventory/warehouseInventoryAdjust/index.vue"),
+        component: () =>
+          import("@/views/inventory/warehouseInventoryAdjust/index.vue"),
         meta: {
           title: "仓库内库存调整",
-          keepAlive: true,
+          keepAlive: true
         }
       },
       {
         path: "/inventory/warehouseInventoryAdjustPage",
         name: "warehouseInventoryAdjustPage",
-        component: () => import("@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustPage/index.vue"),
+        component: () =>
+          import(
+            "@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustPage/index.vue"
+          ),
         meta: {
           title: "调整明细",
           keepAlive: true,
@@ -306,7 +309,10 @@ export default [
       {
         path: "/inventory/warehouseInventoryAdjustEditDetail",
         name: "warehouseInventoryAdjustEditDetail",
-        component: () => import("@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustEditDetail/index.vue"),
+        component: () =>
+          import(
+            "@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustEditDetail/index.vue"
+          ),
         meta: {
           title: "修改调整",
           keepAlive: true,
@@ -317,7 +323,10 @@ export default [
       {
         path: "/inventory/warehouseInventoryAdjustAddDetail",
         name: "warehouseInventoryAdjustAddDetail",
-        component: () => import("@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustAddDetail/index.vue"),
+        component: () =>
+          import(
+            "@/views/inventory/warehouseInventoryAdjust/warehouseInventoryAdjustAddDetail/index.vue"
+          ),
         meta: {
           title: "新增调整",
           keepAlive: true,

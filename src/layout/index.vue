@@ -31,12 +31,14 @@ import LaySetting from "./components/lay-setting/index.vue";
 import NavVertical from "./components/lay-sidebar/NavVertical.vue";
 import NavHorizontal from "./components/lay-sidebar/NavHorizontal.vue";
 import BackTopIcon from "@/assets/svg/back_top.svg?component";
+import { storeToRefs } from "pinia";
 
 const appWrapperRef = ref();
 const { isDark } = useDark();
 const { layout } = useLayout();
 const isMobile = deviceDetection();
 const pureSetting = useSettingStoreHook();
+const { hiddenSideBar } = storeToRefs(pureSetting);
 const systemStore = useSystemStoreWithOut();
 const { $storage } = useGlobal<GlobalPropertiesApi>();
 
@@ -120,13 +122,6 @@ onMounted(() => {
   if (isMobile) {
     toggle("mobile", false);
   }
-
-  // 设置供应商列表
-  systemStore.setSupplierList();
-  // 设置仓库列表
-  systemStore.setWarehouseList();
-  // 设置物料类型列表
-  systemStore.getMaterialTypeList();
 });
 
 onBeforeMount(() => {
@@ -150,11 +145,10 @@ const LayHeader = defineComponent({
       },
       {
         default: () => [
-          !pureSetting.hiddenSideBar &&
-          (layout.value.includes("vertical") || layout.value.includes("mix"))
+          layout.value.includes("vertical") || layout.value.includes("mix")
             ? h(LayNavbar)
             : null,
-          !pureSetting.hiddenSideBar && layout.value.includes("horizontal")
+          !hiddenSideBar.value && layout.value.includes("horizontal")
             ? h(NavHorizontal)
             : null,
           h(LayTag)
@@ -178,16 +172,11 @@ const LayHeader = defineComponent({
     />
     <NavVertical
       v-show="
-        !pureSetting.hiddenSideBar &&
+        !hiddenSideBar &&
         (layout.includes('vertical') || layout.includes('mix'))
       "
     />
-    <div
-      :class="[
-        'main-container',
-        pureSetting.hiddenSideBar ? 'main-hidden' : ''
-      ]"
-    >
+    <div :class="['main-container', hiddenSideBar ? 'main-hidden' : '']">
       <div v-if="set.fixedHeader">
         <LayHeader />
         <!-- 主体内容 -->
